@@ -1,0 +1,18 @@
+{
+  "name": "SteadyOn Recovery Platform",
+  "short_name": "SteadyOn",
+  "description": "Voice-first recovery and prevention support for individuals and caregivers.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f766e",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

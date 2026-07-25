@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f766e" />
+    <meta
+      name="description"
+      content="SteadyOn — voice-first recovery and prevention support for individuals and caregivers."
+    />
+    <title>SteadyOn — Recovery & Prevention</title>
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="app-header" role="banner">
+      <div class="brand">
+        <img src="/assets/icon.svg" alt="" width="40" height="40" />
+        <div>
+          <h1>SteadyOn</h1>
+          <p>Recovery &amp; prevention — zero typing required</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="mode-pill" class="status-pill" aria-live="polite">Self mode</span>
+        <button type="button" class="icon-btn" id="btn-a11y" aria-haspopup="true" aria-expanded="false" title="Accessibility">
+          A11y
+        </button>
+        <button type="button" class="icon-btn" id="btn-mic" aria-pressed="false" title="Voice input">
+          Mic
+        </button>
+        <button type="button" class="sos-btn" id="btn-sos-global" aria-label="SOS panic button">
+          SOS
+        </button>
+      </div>
+    </header>
+
+    <div id="a11y-menu" class="panel hidden" role="region" aria-label="Accessibility options" style="margin: 0.75rem">
+      <div class="toolbar">
+        <button type="button" class="chip" id="toggle-contrast" aria-pressed="false">High contrast</button>
+        <button type="button" class="chip" id="toggle-large" aria-pressed="false">Large text</button>
+        <button type="button" class="chip" id="toggle-motion" aria-pressed="false">Reduce motion</button>
+        <button type="button" class="chip" id="toggle-mode" aria-pressed="false">Caregiver mode</button>
+      </div>
+    </div>
+
+    <div class="layout">
+      <nav class="nav" aria-label="Primary">
+        <a href="#home" data-route="home">Home</a>
+        <a href="#onboarding" data-route="onboarding">Onboard</a>
+        <a href="#sos" data-route="sos">SOS</a>
+        <a href="#scripts" data-route="scripts">Scripts</a>
+        <a href="#caregiver" data-route="caregiver">Caregiver</a>
+        <a href="#learn" data-route="learn">Learn</a>
+        <a href="#scan" data-route="scan">Scan</a>
+        <a href="#journey" data-route="journey">Journey</a>
+      </nav>
+
+      <main id="main" tabindex="-1">
+        <div id="announce" class="live-region" aria-live="assertive" aria-atomic="true"></div>
+        <div id="view"></div>
+        <p class="footer-note">
+          Educational support only — not emergency or medical care. India helplines:
+          Emergency 112 · Tele-MANAS 14416 · KIRAN 1800-599-0019
+        </p>
+      </main>
+    </div>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
