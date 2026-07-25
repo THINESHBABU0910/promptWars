@@ -63,7 +63,7 @@ export function showWelcome({ onDone } = {}) {
       "aria-labelledby": "welcome-title",
       "aria-describedby": "welcome-desc",
     },
-    h("h2", { id: "welcome-title" }, "Welcome to SteadyOn"),
+    h("h2", { id: "welcome-title" }, "Welcome to Atlas"),
     h(
       "p",
       { id: "welcome-desc", className: "lead" },

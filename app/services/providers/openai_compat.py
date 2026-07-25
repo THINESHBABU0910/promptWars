@@ -11,7 +11,7 @@ from pydantic import BaseModel
 
 from app.config import get_settings
 
-logger = logging.getLogger("steadyon.providers.openai")
+logger = logging.getLogger("atlas.providers.openai")
 T = TypeVar("T", bound=BaseModel)
 
 

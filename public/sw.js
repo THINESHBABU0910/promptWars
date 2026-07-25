@@ -1,5 +1,5 @@
-/* SteadyOn service worker — cache shell for offline resilience */
-const CACHE = "steadyon-v7";
+/* Atlas service worker — cache shell for offline resilience */
+const CACHE = "atlas-v1";
 const ASSETS = [
   "/",
   "/styles.css",

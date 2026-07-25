@@ -1,8 +1,8 @@
 /** Single app state store with subscribe. */
 
-const STORAGE_KEY = "steadyon_profile";
-const PREFS_KEY = "steadyon_prefs";
-const VIEW_ROLE_KEY = "steadyon_view_role";
+const STORAGE_KEY = "atlas_profile";
+const PREFS_KEY = "atlas_prefs";
+const VIEW_ROLE_KEY = "atlas_view_role";
 
 const state = {
   profile: null,

@@ -96,14 +96,14 @@ function flowList(items) {
 
 export function renderHowItWorks(_state, root) {
   const summary =
-    "SteadyOn has two sides. The person in recovery uses voice only. The caregiver uses touch. " +
+    "Atlas has two sides. The person in recovery uses voice only. The caregiver uses touch. " +
     "They are paired by a code, and alerts flow from one to the other.";
 
   root.append(
     h(
       "section",
       { className: "card", "aria-labelledby": "hiw-title" },
-      h("h2", { id: "hiw-title" }, "How SteadyOn works"),
+      h("h2", { id: "hiw-title" }, "How Atlas works"),
       h("p", { className: "lead" }, summary),
       h(
         "button",

@@ -1,7 +1,7 @@
 [project]
-name = "steadyon"
+name = "atlas"
 version = "3.0.0"
-description = "SteadyOn — Recovery and Prevention Platform"
+description = "Atlas — Recovery and Prevention Platform"
 requires-python = ">=3.12"
 dependencies = [
   "fastapi>=0.115.0",

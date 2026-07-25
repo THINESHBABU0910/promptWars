@@ -10,7 +10,7 @@ from pydantic import BaseModel
 
 from app.config import get_settings
 
-logger = logging.getLogger("steadyon.providers.gemini")
+logger = logging.getLogger("atlas.providers.gemini")
 T = TypeVar("T", bound=BaseModel)
 
 

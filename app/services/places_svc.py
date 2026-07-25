@@ -16,7 +16,7 @@ from app.config import get_settings
 from app.services.cache import cache_key, places_cache
 from app.services.gemini import load_fallbacks
 
-logger = logging.getLogger("steadyon.places")
+logger = logging.getLogger("atlas.places")
 
 PLACES_BASE = "https://places.googleapis.com/v1"
 GEOCODE_URL = "https://maps.googleapis.com/maps/api/geocode/json"

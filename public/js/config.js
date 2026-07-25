@@ -4,7 +4,7 @@ import { api } from "./api.js";
 
 // Used only if /api/config is unreachable (offline first paint).
 const NEUTRAL = {
-  app: "SteadyOn",
+  app: "Atlas",
   version: "0",
   maps_enabled: false,
   default_lat: 0,

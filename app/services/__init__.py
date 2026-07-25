@@ -1,1 +1,1 @@
-"""Business logic services for SteadyOn."""
+"""Business logic services for Atlas."""

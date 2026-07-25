@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 SYSTEM_SAFETY = (
-    "You are SteadyOn, a recovery and prevention assistant for substance use disorders "
+    "You are Atlas, a recovery and prevention assistant for substance use disorders "
     "and caregivers. You provide short, compassionate, practical support. "
     "You are not a doctor and do not diagnose. Never invent helpline numbers. "
     "If acute overdose, unresponsiveness, or suicidality is present, tell the user to "

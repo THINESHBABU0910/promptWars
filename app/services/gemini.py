@@ -14,7 +14,7 @@ from app.security import redact_pii
 from app.services.cache import cache_key, get_cache, set_cache
 from app.services.providers.chain import get_chain, reset_chain_for_tests
 
-logger = logging.getLogger("steadyon.gemini")
+logger = logging.getLogger("atlas.gemini")
 T = TypeVar("T", bound=BaseModel)
 
 

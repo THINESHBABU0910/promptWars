@@ -1,4 +1,4 @@
-"""Application configuration and Gemini model constants."""
+"""Application configuration — Atlas recovery platform."""
 
 from __future__ import annotations
 
@@ -18,8 +18,8 @@ APP_DATA_DIR = Path(__file__).resolve().parent / "data"
 def default_database_path() -> str:
     """Vercel filesystem is read-only except /tmp — use ephemeral SQLite there."""
     if os.getenv("VERCEL") == "1" or os.getenv("VERCEL_ENV"):
-        return str(Path(tempfile.gettempdir()) / "steadyon.db")
-    return str(DATA_DIR / "steadyon.db")
+        return str(Path(tempfile.gettempdir()) / "atlas.db")
+    return str(DATA_DIR / "atlas.db")
 
 
 class Settings(BaseSettings):
@@ -90,8 +90,8 @@ class Settings(BaseSettings):
     tts_timeout_seconds: float = 30.0
     http_timeout_seconds: float = 10.0
     circuit_breaker_seconds: float = 60.0
-    session_cookie_name: str = "steadyon_sid"
-    app_name: str = "SteadyOn"
+    session_cookie_name: str = "atlas_sid"
+    app_name: str = "Atlas"
     app_version: str = "3.0.0"
     knowledge_path: str = str(APP_DATA_DIR / "knowledge.json")
     fallbacks_path: str = str(APP_DATA_DIR / "fallbacks.json")

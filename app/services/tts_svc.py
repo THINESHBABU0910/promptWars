@@ -9,7 +9,7 @@ from app.config import get_settings
 from app.security import redact_pii
 from app.services.gemini import get_gemini
 
-logger = logging.getLogger("steadyon.tts")
+logger = logging.getLogger("atlas.tts")
 
 
 def pcm_to_wav(pcm: bytes, sample_rate: int = 24000, channels: int = 1) -> bytes:

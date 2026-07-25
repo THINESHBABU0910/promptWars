@@ -1,4 +1,4 @@
-"""SteadyOn FastAPI application factory."""
+"""Atlas FastAPI application factory."""
 
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ from app.services.providers.chain import get_chain
 from app.services.rag import get_kb
 
 logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger("steadyon")
+logger = logging.getLogger("atlas")
 
 PUBLIC_DIR = ROOT_DIR / "public"
 ASSETS_DIR = PUBLIC_DIR / "assets"
@@ -59,7 +59,7 @@ async def lifespan(_: FastAPI):
         except Exception as exc:  # pragma: no cover
             logger.warning("Startup embeddings skipped: %s", exc)
     logger.info(
-        "SteadyOn ready. Gemini configured=%s vercel=%s",
+        "Atlas ready. Gemini configured=%s vercel=%s",
         get_gemini().configured,
         on_vercel,
     )

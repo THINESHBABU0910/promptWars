@@ -13,7 +13,7 @@ from typing import Any
 from app.config import get_settings
 from app.services.gemini import get_gemini
 
-logger = logging.getLogger("steadyon.rag")
+logger = logging.getLogger("atlas.rag")
 
 
 def _tokenize(text: str) -> set[str]:

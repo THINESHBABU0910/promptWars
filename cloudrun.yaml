@@ -1,0 +1,56 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: atlas
+  labels:
+    cloud.googleapis.com/location: asia-south1
+  annotations:
+    run.googleapis.com/ingress: all
+spec:
+  template:
+    metadata:
+      annotations:
+        # Keep exactly 1 instance so SQLite file is consistent.
+        autoscaling.knative.dev/minScale: "1"
+        autoscaling.knative.dev/maxScale: "1"
+        run.googleapis.com/startup-cpu-boost: "true"
+    spec:
+      serviceAccountName: default
+      containerConcurrency: 80
+      timeoutSeconds: 300
+      containers:
+        - image: gcr.io/PROJECT_ID/atlas:latest
+          ports:
+            - name: http1
+              containerPort: 8080
+          resources:
+            limits:
+              cpu: "1"
+              memory: 512Mi
+          env:
+            # Values are loaded from .env.yaml at deploy time via
+            # `gcloud run services replace cloudrun.yaml` after substitution,
+            # or pass --env-vars-file .env.yaml to `gcloud run deploy`.
+            - name: PORT
+              value: "8080"
+            - name: DATABASE_PATH
+              value: "/tmp/atlas/atlas.db"
+            - name: GOOGLE_CLOUD_TTS_ENABLED
+              value: "true"
+          # Startup probe — Cloud Run marks the instance healthy once / responds.
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            failureThreshold: 12
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            periodSeconds: 30
+            failureThreshold: 3
+  traffic:
+    - percent: 100
+      latestRevision: true

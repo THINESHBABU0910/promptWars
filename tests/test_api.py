@@ -8,13 +8,13 @@ def test_health(client):
     assert res.status_code == 200
     body = res.json()
     assert body["status"] == "ok"
-    assert body["app"] == "SteadyOn"
+    assert body["app"] == "Atlas"
 
 
 def test_index_served(client):
     res = client.get("/")
     assert res.status_code == 200
-    assert "SteadyOn" in res.text
+    assert "Atlas" in res.text
     assert 'aria-live="assertive"' in res.text
 
 

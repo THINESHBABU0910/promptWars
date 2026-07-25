@@ -15,7 +15,7 @@ from app.services.cache import cache_key, get_cache, memory_cache, set_cache
 from app.services.providers.gemini_provider import GeminiProvider
 from app.services.providers.openai_compat import OpenAICompatProvider
 
-logger = logging.getLogger("steadyon.providers.chain")
+logger = logging.getLogger("atlas.providers.chain")
 T = TypeVar("T", bound=BaseModel)
 
 # A 429 means the whole key is throttled, so back off far longer than a

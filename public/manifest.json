@@ -1,6 +1,6 @@
 {
-  "name": "SteadyOn Recovery Platform",
-  "short_name": "SteadyOn",
+  "name": "Atlas Recovery Platform",
+  "short_name": "Atlas",
   "description": "Voice-first recovery and prevention support for individuals and caregivers.",
   "start_url": "/",
   "display": "standalone",

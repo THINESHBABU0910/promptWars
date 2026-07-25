@@ -9,7 +9,7 @@ def test_default_database_path_uses_tmp_on_vercel(monkeypatch):
 
     get_settings.cache_clear()
     path = default_database_path()
-    assert Path(path).name == "steadyon.db"
+    assert Path(path).name == "atlas.db"
     get_settings.cache_clear()
     monkeypatch.delenv("VERCEL", raising=False)
 
