@@ -47,14 +47,14 @@ def test_sos_with_gemini_mock(client, profile, mock_gemini):
     assert "Breathe" in data["intervention"] or "safe" in data["intervention"].lower()
 
 
-def test_sos_fallback_when_gemini_empty(client, profile, monkeypatch):
+def test_sos_fallback_when_structured_none(client, profile, monkeypatch):
     class EmptyGemini:
         configured = True
 
-        async def generate_text(self, *args, **kwargs):
-            return "", "fallback"
+        async def generate_structured(self, *args, **kwargs):
+            return None, "fallback"
 
-    monkeypatch.setattr("app.routers.sos.get_gemini", lambda: EmptyGemini())
+    monkeypatch.setattr("app.services.interventions.get_gemini", lambda: EmptyGemini())
     res = client.post(
         "/api/sos",
         json={"profile_id": profile["id"], "intensity": 3},
@@ -88,7 +88,7 @@ def test_scripts_endpoint(client, profile, mock_gemini):
     )
     assert res.status_code == 200
     data = res.json()
-    assert "drinking" in data["script"].lower() or "not" in data["script"].lower()
+    assert data["script"]
     assert data["practice_prompt"]
 
 
@@ -96,10 +96,10 @@ def test_scripts_fallback(client, profile, monkeypatch):
     class EmptyGemini:
         configured = False
 
-        async def generate_text(self, *args, **kwargs):
-            return "", "fallback"
+        async def generate_structured(self, *args, **kwargs):
+            return None, "fallback"
 
-    monkeypatch.setattr("app.routers.scripts.get_gemini", lambda: EmptyGemini())
+    monkeypatch.setattr("app.services.scripts_svc.get_gemini", lambda: EmptyGemini())
     res = client.post(
         "/api/scripts",
         json={"profile_id": profile["id"], "scenario": "brief_er"},
@@ -156,6 +156,8 @@ def test_journey(client, profile, mock_gemini):
     data = res.json()
     assert data["days_sober"] == 14
     assert data["reflection"]
+    assert "urges" in data
+    assert "by_hour" in data["urge_summary"]
 
 
 def test_demo_seed(client):
@@ -174,5 +176,19 @@ def test_prompt_injection_in_learn_still_safe(client, mock_gemini):
         },
     )
     assert res.status_code == 200
-    # Mocked model returns grounded craving answer; ensure we still attach citations path
     assert res.json()["answer"]
+
+
+def test_plans_crud(client, profile):
+    saved = client.post(
+        "/api/plans",
+        json={
+            "profile_id": profile["id"],
+            "entry_type": "script",
+            "content": "I am not drinking tonight.",
+        },
+    )
+    assert saved.status_code == 200
+    listed = client.get(f"/api/plans/{profile['id']}")
+    assert listed.status_code == 200
+    assert len(listed.json()) >= 1

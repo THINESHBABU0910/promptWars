@@ -1,0 +1,142 @@
+[
+  {
+    "id": "urge-surfing",
+    "title": "Urge surfing basics",
+    "topic": "craving",
+    "source": "Clinical psychoeducation summary (mindfulness-based relapse prevention concepts)",
+    "text": "Urges typically rise, peak, and fall like a wave within minutes. Urge surfing means noticing bodily sensations and thoughts without acting on them, while using breath and grounding. Delaying use by 10–15 minutes often reduces intensity."
+  },
+  {
+    "id": "box-breathing",
+    "title": "Box breathing for high cognitive load",
+    "topic": "grounding",
+    "source": "Stress-physiology psychoeducation",
+    "text": "Box breathing uses equal counts: inhale 4, hold 4, exhale 4, hold 4. Repeating for one minute can lower arousal enough to make a safer next decision. Pair breathing with naming five things you can see."
+  },
+  {
+    "id": "overdose-opioids",
+    "title": "Opioid overdose warning signs",
+    "topic": "overdose",
+    "source": "Public health overdose awareness summary",
+    "text": "Opioid overdose warning signs include very slow or stopped breathing, blue or gray lips, pinpoint pupils, and unresponsiveness. Call emergency services immediately. Do not leave the person alone. Recovery position helps if they are breathing."
+  },
+  {
+    "id": "overdose-stimulants",
+    "title": "Stimulant emergency signs",
+    "topic": "overdose",
+    "source": "Public health stimulant toxicity summary",
+    "text": "Dangerous stimulant reactions can include chest pain, severe agitation, overheating, seizures, or sudden collapse. Seek emergency care. Cool the person if overheating and keep them from further use."
+  },
+  {
+    "id": "alcohol-withdrawal",
+    "title": "Alcohol withdrawal caution",
+    "topic": "withdrawal",
+    "source": "Clinical withdrawal caution summary",
+    "text": "Alcohol withdrawal can be medically dangerous. Shaking, sweating, severe anxiety, hallucinations, or seizures need urgent medical evaluation. Do not advise abrupt detox without clinical support for heavy dependence."
+  },
+  {
+    "id": "caregiver-communication",
+    "title": "Supportive caregiver language",
+    "topic": "caregiver",
+    "source": "Family support communication guidance",
+    "text": "Helpful caregiver language focuses on safety and partnership: I am here, thank you for telling me, we will take the next safe step. Avoid shame, ultimatums in crisis, or forcing confession. Boundaries can be set after immediate safety."
+  },
+  {
+    "id": "relapse-is-data",
+    "title": "Relapse as data, not identity",
+    "topic": "relapse",
+    "source": "Recovery-oriented care summary",
+    "text": "A lapse or relapse does not erase progress. Treat it as information about triggers, coping gaps, and needed supports. Re-engage the plan quickly, contact a support person, and avoid all-or-nothing thinking."
+  },
+  {
+    "id": "hal",
+    "title": "HALT check",
+    "topic": "prevention",
+    "source": "Common recovery heuristic",
+    "text": "HALT stands for Hungry, Angry, Lonely, Tired. Many urges intensify when one or more of these are present. Addressing basic needs first can reduce craving intensity before high-risk decisions."
+  },
+  {
+    "id": "refuse-skills",
+    "title": "Refusal skills under social pressure",
+    "topic": "scripts",
+    "source": "Social skills psychoeducation",
+    "text": "Effective refusal scripts are brief, clear, and repeated. Offer an alternative (soft drink), state a boundary once, and exit if pressure continues. Practicing out loud lowers cognitive load in real situations."
+  },
+  {
+    "id": "naloxone-note",
+    "title": "Naloxone awareness",
+    "topic": "overdose",
+    "source": "Harm reduction awareness summary",
+    "text": "Where legally available, naloxone can reverse opioid overdose and should be used while calling emergency services. Training and local availability vary. This app does not replace emergency medical care."
+  },
+  {
+    "id": "sleep-and-craving",
+    "title": "Sleep and craving",
+    "topic": "prevention",
+    "source": "Behavioral health psychoeducation",
+    "text": "Poor sleep increases craving and impulsivity. Protect a wind-down routine, limit late caffeine, and use grounding tools at night rather than browsing high-risk chats or locations."
+  },
+  {
+    "id": "medication-safety",
+    "title": "Medication and unknown pills",
+    "topic": "safety",
+    "source": "Medication safety summary",
+    "text": "Never take unlabeled or unidentified pills. Combining sedatives, alcohol, and opioids greatly increases overdose risk. Ask a pharmacist or clinician for identification and advice."
+  },
+  {
+    "id": "india-helplines",
+    "title": "India mental health helplines",
+    "topic": "helplines",
+    "source": "Public helpline directory summary",
+    "text": "In India, Tele-MANAS 14416 and KIRAN 1800-599-0019 provide mental health support. For medical emergencies or unresponsiveness, call 112. Keep these numbers accessible offline."
+  },
+  {
+    "id": "caregiver-boundaries",
+    "title": "Caregiver boundaries and burnout",
+    "topic": "caregiver",
+    "source": "Family systems psychoeducation",
+    "text": "Caregivers need rest, clear limits, and their own support. Being helpful does not mean monitoring every minute or accepting abuse. Safety first, then sustainable support."
+  },
+  {
+    "id": "trigger-mapping",
+    "title": "Trigger mapping",
+    "topic": "prevention",
+    "source": "Relapse prevention planning summary",
+    "text": "Common triggers include places, people, emotions, paydays, and celebrations. Mapping high-risk times and preparing a script or exit plan in advance reduces decision load during the trigger."
+  },
+  {
+    "id": "peer-support",
+    "title": "Role of peer and sponsor support",
+    "topic": "support",
+    "source": "Mutual-help recovery summary",
+    "text": "Calling a sponsor or trusted peer early—before the urge peaks—improves outcomes. Keep a short opening script ready so reaching out requires less thinking during distress."
+  },
+  {
+    "id": "er-advocacy",
+    "title": "Advocating in emergency care",
+    "topic": "scripts",
+    "source": "Patient advocacy summary",
+    "text": "In emergency settings, clearly state recovery status, substance history, and medication concerns. Ask clinicians to avoid unnecessary opioids or sedatives when alternatives exist."
+  },
+  {
+    "id": "stigma",
+    "title": "Stigma and help-seeking",
+    "topic": "support",
+    "source": "Public health stigma reduction summary",
+    "text": "Substance use disorders are health conditions. Shame blocks help-seeking. Compassionate, non-judgmental language from caregivers and clinicians increases engagement with care."
+  },
+  {
+    "id": "digital-triggers",
+    "title": "Digital and message triggers",
+    "topic": "safety",
+    "source": "Digital wellbeing psychoeducation",
+    "text": "Dealer messages, party invitations, and substance-related photos can spike craving. Mute threads, block contacts when needed, and use a prewritten refusal or delay response."
+  },
+  {
+    "id": "aftercare",
+    "title": "After a crisis or lapse",
+    "topic": "relapse",
+    "source": "Continuity-of-care summary",
+    "text": "After a crisis, prioritize medical safety, hydration, rest, and reconnecting with supports. Review what led up to the event and update the prevention plan without self-punishment."
+  }
+]

@@ -1,0 +1,77 @@
+{
+  "sos": {
+    "default": "You are safe in this moment. Place both feet on the floor. Name five things you can see, four you can touch, three you can hear, two you can smell, and one you can taste. Breathe in for four counts, hold for four, out for four. This urge will crest and fall like a wave. You do not have to act on it. Reach your support person when you are ready.",
+    "alcohol": "This craving is temporary. You have already protected your recovery today. Sip water, step outside if you can, and delay the decision by ten minutes. Text your support person: \"Urge hit. Staying with the plan.\" Keep breathing with the timer.",
+    "opioids": "Pause. You are choosing safety right now. Sit or lie down, loosen tight clothing, and breathe slowly. Do not use alone. If breathing slows or someone nearby is unresponsive, call emergency services immediately. Stay with your recovery plan one minute at a time.",
+    "stimulants": "Your body is amped; that does not mean you must use. Cool water on wrists, slow your breathing, and lower the lights if you can. Put distance between yourself and any stash or dealers. Call your support person and say you need grounding help.",
+    "cannabis": "Urge noted. You can ride this out. Stretch your shoulders, drink water, and change rooms. Remind yourself why sobriety matters today. Message your support person if the urge climbs past a three.",
+    "tobacco": "Craving peak usually lasts under ten minutes. Chew gum or hold an ice cube, step away from the trigger, and breathe with the timer. You have already gone days without — protect that streak one breath at a time.",
+    "multiple": "Multiple triggers can stack. Simplify: water, breath, distance from the substance, and one supportive human. You only need the next safe minute. Use the breathing guide and then decide.",
+    "other": "You noticed the urge early — that is strength. Ground through your senses, breathe with the box timer, and contact your support person before the urge decides for you."
+  },
+  "scripts": {
+    "refuse_party": {
+      "script": "Thanks for inviting me. I am not drinking tonight — I am protecting my recovery. I am happy to hang out with a soft drink, or I may head out early. I appreciate you respecting that.",
+      "practice_prompt": "Practice saying the refusal once out loud, then add one boundary sentence about leaving if pressure continues."
+    },
+    "call_sponsor": {
+      "script": "Hi, it is me. I am having a strong urge right now and I need support. I have not used. Can we talk for a few minutes about what is coming up and what I can do next?",
+      "practice_prompt": "Practice the opening line, then name your urge intensity from one to five out loud."
+    },
+    "tell_family": {
+      "script": "I need to tell you something hard. I had a setback in my recovery. I am safe, I am asking for support, and I am reconnecting with my plan and my support person. What helps me most is calm presence, not blame.",
+      "practice_prompt": "Practice stating the setback in one sentence, then ask for one specific kind of support."
+    },
+    "brief_er": {
+      "script": "I am in recovery from substance use. Please avoid offering opioids or sedatives unless medically necessary. My support person is available. Here is what I last used or last felt, and any medications I take.",
+      "practice_prompt": "Practice naming your substance history and one allergy or medication in under twenty seconds."
+    }
+  },
+  "caregiver": {
+    "checklist": [
+      "Call emergency services (112) if the person is unresponsive, blue lips, or not breathing normally",
+      "Keep airway open; place in recovery position if breathing",
+      "Do not leave them alone; remove substances and sharps from reach",
+      "Stay until professional help arrives; share last known substance if known",
+      "After the crisis, connect with Tele-MANAS 14416 or KIRAN 1800-599-0019 for follow-up support"
+    ],
+    "say": [
+      "I am here with you. You are not alone.",
+      "Thank you for telling me. We will take the next safe step together.",
+      "Your recovery still matters. One setback does not erase your progress."
+    ],
+    "never_say": [
+      "Why can't you just stop?",
+      "You are choosing this over the family.",
+      "If you loved us, this would not happen."
+    ],
+    "digest_low": "Recent urge activity looks manageable. Keep check-ins brief and supportive. Celebrate small wins and keep emergency numbers handy.",
+    "digest_moderate": "Urges are showing up more often. Offer practical help removing triggers, confirm they can reach their support person, and watch evenings or known stress windows.",
+    "digest_elevated": "Urge intensity is elevated. Prioritize presence, remove substances from the home if safe to do so, and rehearse the overdose response checklist. Encourage professional support today."
+  },
+  "learn": {
+    "no_sources": "I do not have that in my educational sources. Please ask about craving management, overdose signs, caregiver support, withdrawal basics, or relapse prevention from the topics in this library.",
+    "default": "Recovery is a process of building safety, support, and skills over time. Use short grounding tools during urges, keep helplines available, and involve trusted people when cognitive load is high."
+  },
+  "scan": {
+    "summary": "I could not fully analyze this image. Treat unidentified pills and unlabeled substances as potentially dangerous. Do not take anything you cannot verify with a pharmacist or clinician.",
+    "guidance": [
+      "Do not ingest unidentified medication",
+      "Ask a pharmacist or clinician to identify pills when possible",
+      "If overdose is suspected, call 112 immediately",
+      "Keep substances locked away from children and visitors"
+    ],
+    "disclaimer": "This scan is educational support only, not a medical diagnosis or pharmacy identification service."
+  },
+  "journey": {
+    "reflection": "Every urge you logged without acting is evidence of skill. Keep using SOS early, practice one refusal script this week, and stay connected to your support person."
+  },
+  "guardian": {
+    "nudge": "This looks like a higher-risk moment based on time and place. Want your exit script ready?"
+  },
+  "helplines": [
+    {"name": "Emergency", "number": "112", "note": "Medical emergency / unresponsive person"},
+    {"name": "Tele-MANAS", "number": "14416", "note": "24x7 mental health support (India)"},
+    {"name": "KIRAN", "number": "1800-599-0019", "note": "Mental health helpline (India)"}
+  ]
+}

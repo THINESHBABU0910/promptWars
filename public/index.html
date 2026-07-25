@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f766e" />
+    <meta
+      name="description"
+      content="SteadyOn — voice-first recovery dashboard for individuals and caregivers."
+    />
+    <title>SteadyOn — Recovery Dashboard</title>
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+        <div class="sidebar-brand">
+          <img src="/assets/icon.svg" alt="" width="36" height="36" />
+          <div>
+            <strong>SteadyOn</strong>
+            <span>Recovery OS</span>
+          </div>
+        </div>
+        <nav class="sidebar-nav" aria-label="Modules">
+          <a href="#dashboard" data-route="dashboard">Dashboard</a>
+          <a href="#onboarding" data-route="onboarding">Set up profile</a>
+          <a href="#sos" data-route="sos">SOS · Calm me now</a>
+          <a href="#scripts" data-route="scripts">Scripts · What to say</a>
+          <a href="#caregiver" data-route="caregiver">Caregiver tools</a>
+          <a href="#alerts" data-route="alerts">Alerts</a>
+          <a href="#learn" data-route="learn">Learn · Ask anything</a>
+          <a href="#scan" data-route="scan">Scan a photo</a>
+          <a href="#safeplaces" data-route="safeplaces">Safe places nearby</a>
+          <a href="#guardian" data-route="guardian">Guardian · Prevention</a>
+          <a href="#journey" data-route="journey">Journey · Progress</a>
+          <a href="#plans" data-route="plans">Saved plans</a>
+          <a href="#link" data-route="link">Link a caregiver</a>
+          <a href="#howitworks" data-route="howitworks">How it works</a>
+        </nav>
+        <p class="sidebar-foot">Educational support only · Not emergency care</p>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar" role="banner">
+          <button type="button" class="icon-btn" id="btn-sidebar" aria-label="Toggle navigation" aria-controls="sidebar">
+            ☰
+          </button>
+          <div class="topbar-title">
+            <h1 id="page-title">Dashboard</h1>
+            <p id="page-sub">Voice-first tools when cognitive load is highest</p>
+          </div>
+          <div class="topbar-actions">
+            <span id="mode-pill" class="badge" aria-live="polite">View: Recovery</span>
+            <span id="guardian-indicator" class="badge warn hidden" aria-live="polite">Guardian active</span>
+            <div class="role-switch" role="group" aria-label="View as">
+              <button type="button" class="chip" id="btn-view-recovery" aria-pressed="true">Recovery</button>
+              <button type="button" class="chip" id="btn-view-caregiver" aria-pressed="false">Caregiver</button>
+            </div>
+            <button type="button" class="chip" id="btn-theme" aria-label="Toggle theme">Theme</button>
+            <button type="button" class="chip" id="btn-contrast" aria-pressed="false">Contrast</button>
+            <button type="button" class="chip" id="btn-large" aria-pressed="false">Large text</button>
+            <button type="button" class="chip" id="btn-voice-help">What can I say?</button>
+            <button type="button" class="icon-btn" id="btn-mic" aria-pressed="false" title="Voice input">Mic</button>
+            <button type="button" class="sos-btn" id="btn-sos-global" aria-label="SOS panic button">SOS</button>
+          </div>
+        </header>
+
+        <div class="voice-hud" id="voice-hud" aria-live="polite">
+          <span id="voice-hud-state">Ready</span>
+          <span id="voice-hud-heard" class="muted">—</span>
+          <span id="voice-hud-hint" class="muted">Tap Mic, or say help me</span>
+        </div>
+
+        <main id="main" class="content" tabindex="-1">
+          <div id="announce" class="sr-live" aria-live="assertive" aria-atomic="true"></div>
+          <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+          <div id="view"></div>
+          <footer class="app-footer" id="app-footer" aria-label="Emergency contacts">
+            <span class="muted">Loading emergency contacts…</span>
+          </footer>
+        </main>
+      </div>
+    </div>
+
+    <nav class="mobile-tabs" aria-label="Mobile modules">
+      <a href="#dashboard" data-route="dashboard">Home</a>
+      <a href="#sos" data-route="sos">SOS</a>
+      <a href="#scripts" data-route="scripts">Scripts</a>
+      <a href="#safeplaces" data-route="safeplaces">Places</a>
+      <a href="#guardian" data-route="guardian">Guardian</a>
+    </nav>
+
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>

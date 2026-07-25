@@ -1,6 +1,24 @@
 /* SteadyOn service worker — cache shell for offline resilience */
-const CACHE = "steadyon-v1";
-const ASSETS = ["/", "/styles.css", "/app.js", "/manifest.json", "/assets/icon.svg"];
+const CACHE = "steadyon-v7";
+const ASSETS = [
+  "/",
+  "/styles.css",
+  "/manifest.json",
+  "/assets/icon.svg",
+  "/js/main.js",
+  "/js/store.js",
+  "/js/api.js",
+  "/js/config.js",
+  "/js/autocomplete.js",
+  "/js/footer.js",
+  "/js/welcome.js",
+  "/js/router.js",
+  "/js/dom.js",
+  "/js/voice.js",
+  "/js/charts.js",
+  "/js/intent.js",
+  "/js/guardian.js",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)));

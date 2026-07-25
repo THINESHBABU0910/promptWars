@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import sqlite3
+from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Iterator
 
 from app.config import get_settings
 
@@ -44,8 +44,54 @@ CREATE TABLE IF NOT EXISTS journal (
     FOREIGN KEY (profile_id) REFERENCES profiles(id)
 );
 
+CREATE TABLE IF NOT EXISTS links (
+    id TEXT PRIMARY KEY,
+    recovery_profile_id TEXT NOT NULL,
+    caregiver_profile_id TEXT,
+    code TEXT NOT NULL UNIQUE,
+    status TEXT NOT NULL DEFAULT 'pending',
+    created_at TEXT NOT NULL,
+    claimed_at TEXT,
+    FOREIGN KEY (recovery_profile_id) REFERENCES profiles(id),
+    FOREIGN KEY (caregiver_profile_id) REFERENCES profiles(id)
+);
+
+CREATE TABLE IF NOT EXISTS alerts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    recovery_profile_id TEXT NOT NULL,
+    caregiver_profile_id TEXT,
+    kind TEXT NOT NULL,
+    title TEXT NOT NULL,
+    body TEXT NOT NULL,
+    intensity INTEGER,
+    lat_coarse REAL,
+    lng_coarse REAL,
+    read INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL,
+    FOREIGN KEY (recovery_profile_id) REFERENCES profiles(id)
+);
+
+CREATE TABLE IF NOT EXISTS guardian_events (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    profile_id TEXT NOT NULL,
+    score REAL NOT NULL,
+    temporal REAL NOT NULL,
+    spatial REAL NOT NULL,
+    acoustic REAL NOT NULL,
+    setting TEXT,
+    lat_coarse REAL,
+    lng_coarse REAL,
+    nudged INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL,
+    FOREIGN KEY (profile_id) REFERENCES profiles(id)
+);
+
 CREATE INDEX IF NOT EXISTS idx_urge_profile ON urge_log(profile_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_journal_profile ON journal(profile_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_alerts_caregiver ON alerts(caregiver_profile_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_alerts_recovery ON alerts(recovery_profile_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_links_code ON links(code);
+CREATE INDEX IF NOT EXISTS idx_guardian_profile ON guardian_events(profile_id, created_at);
 """
 
 

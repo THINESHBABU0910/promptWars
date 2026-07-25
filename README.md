@@ -1,125 +1,169 @@
-# SteadyOn — Recovery & Prevention Platform
+# SteadyOn v3 — Recovery & Prevention Platform
 
-Voice-first, GenAI-powered recovery and prevention web app for people navigating substance use disorders and their caregivers. Built for the **PromptWars Chennai** challenge on a **3-hour hackathon** stack: **FastAPI + vanilla HTML/CSS/JS PWA**, **SQLite**, and **Gemini Flash-Lite** (free tier).
+Voice-first, zero-typing recovery support for people navigating substance use disorders, plus a touch dashboard for caregivers. Generative AI is the core engine; **Guardian Mode** speaks first when risk rises.
 
-> Educational support only. Not emergency or medical care.  
-> India helplines: **112** (Emergency) · **Tele-MANAS 14416** · **KIRAN 1800-599-0019**
+## What makes it different
 
----
+Most recovery apps wait for a crisis button. **Guardian Mode** fuses three signals — historical urge timing, nearby risk venues (Maps), and short ambient audio *only when* time+place are already elevated — then speaks a contextual nudge. The risk *decision* is deterministic Python (`fuse()`), not an LLM. AI only classifies ambient setting into a fixed enum and phrases the nudge (then grounding validation).
 
-## Quick start
+## The flow, end to end
+
+There are two people and one loop between them.
+
+```
+PERSON IN RECOVERY (voice only)          CAREGIVER (touch only)
+─────────────────────────────            ──────────────────────
+Set up profile
+   substance, days sober, support person
+        │
+        ├─ generates a 6-char pair code ──────────► claims the code
+        │                                                │
+   urge hits                                             │
+        │                                                │
+   SOS  ├─ logs the urge (time + intensity)               │
+        ├─ 60s breathing timer                            │
+        ├─ speaks a grounding script                      │
+        └─ intensity ≥ 4 ──────── alert ─────────────────►│ Live alert feed
+        │                                                 │ AI risk digest
+   urge log builds a pattern                              │ Language coaching
+        │                                                 │ Find treatment options
+   GUARDIAN reads that pattern                            │
+        ├─ time    (your risky hours)                     │
+        ├─ place   (Maps: near a bar?)                    │
+        ├─ sound   (5s ambient, only if the first two are high)
+        └─ speaks BEFORE the urge peaks ── alert ────────►│
+```
+
+Everything else supports that loop: **Scripts** gives you words for a specific situation, **Learn** answers questions with citations, **Scan** checks a photo, **Safe places** finds real facilities, **Journey** shows the pattern, **Saved plans** keeps what worked. An in-app **How it works** page explains all of this to a first-time judge.
+
+## Roles
+
+| Role | Interaction | Primary screens |
+|------|-------------|-----------------|
+| Person in recovery | Voice-first, tap parity, no keyboard | Dashboard, SOS, Scripts, Learn, Scan, Safe places, Guardian, Journey |
+| Caregiver | Standard touch | Caregiver dashboard, Alerts, Language coaching, Link |
+
+Use the **Recovery / Caregiver** switcher in the top bar to demo both sides on one device. Real pairing uses a 6-character code under **Link**.
+
+## Quick start (local)
 
 ```bash
 python -m venv .venv
-# Windows
-.venv\Scripts\activate
-# macOS/Linux
-# source .venv/bin/activate
-
-pip install -r requirements.txt
-copy .env.example .env   # then paste GEMINI_API_KEY from https://aistudio.google.com/apikey
+.venv\Scripts\activate          # Windows
+pip install -r requirements-dev.txt
+copy .env.example .env          # add GEMINI_API_KEY (and optional fallbacks)
 uvicorn app.main:app --reload --port 8000
 ```
 
-Open [http://127.0.0.1:8000](http://127.0.0.1:8000).
+Open http://127.0.0.1:8000 → **Load demo profile** → flip **View as** between Recovery and Caregiver.
 
-The app **boots and demos fully without an API key** using the offline intervention bank. Add `GEMINI_API_KEY` for live Gemini personalization.
+## Google services used
+
+- **Gemini** — structured SOS / scripts / learn / scan / intent / Guardian perception
+- **Cloud Text-to-Speech** — primary voice output (Gemini TTS → browser `speechSynthesis` fallback)
+- **Google Maps Platform** — Places API (New) Nearby + Text Search + Autocomplete, Geocoding, Maps Static
+- **Cloud Run** — recommended host (`Dockerfile` included)
+
+Optional failover (non-Google): **Ollama Cloud** (`gemma4:31b`, `gpt-oss:20b`, `qwen3:8b`) and **Sify AI Gateway** (`gpt-4.1-mini`, `gpt-4o-mini`).
+
+### Maps setup
+
+Enable **Places API (New)**, **Geocoding API**, and **Maps Static API**, then set `GOOGLE_MAPS_API_KEY`. The key is only ever used server-side, so `default-src 'self'` stays intact and the key never ships to a browser. Verify with:
 
 ```bash
-pytest -q
+python scripts/smoke_maps.py
 ```
 
----
+Six categories are searched. Hospitals, pharmacies and doctors use official Places types; **de-addiction/rehab, counselling and support groups** have no Places type, so they use Text Search. Bars and liquor stores are searched too, but only as an internal Guardian risk signal — never surfaced as a user category.
 
-## Problem statement → module map
+## AI failover chain
 
-| Brief requirement | Module | Where |
-| --- | --- | --- |
-| Multi-modal GenAI core | Gemini text + image scan | `app/services/gemini.py`, `app/routers/scan.py` |
-| Zero-typing interventions | Voice onboarding, mic commands, SOS tap, speech output | `web/app.js`, `#sos` |
-| Personalized emergency scripts | Script Studio (4 scenarios + practice) | `app/routers/scripts.py`, `#scripts` |
-| Educational resources | Learn Hub RAG with citations | `app/services/rag.py`, `app/data/knowledge.json` |
-| Contextual safety tools | Safety Scan + crisis gate + helplines | `app/routers/scan.py`, `app/services/safety.py` |
-| Caregivers empowered | Caregiver mode digest + checklist + language | `app/routers/caregiver.py`, `#caregiver` |
-| Connected workflows | One Recovery Profile seeds every prompt | `app/routers/onboarding.py` |
+`Gemini key 1 → Gemini key 2 → Sify → Sify alt model → Ollama → Ollama alt models → offline fallback bank`
 
----
+Each configured model is a separate link, so one throttled model never takes a whole provider offline. A `429` opens that link's circuit 5× longer than an ordinary error, so a rate-limited key drops out of rotation instead of being retried into the ground.
+
+Every provider's output passes `grounding.py` (no invented helplines, dosages, or diagnoses; citations must exist in the RAG set).
+
+## Staying inside free-tier quota
+
+Rate limits are tiered per IP per minute, and static assets are never counted — a page load pulls ~25 ES modules, which previously consumed the entire budget and produced 429 storms:
+
+| Tier | Default | Covers |
+|------|---------|--------|
+| static | unlimited | `/js/*`, `/css/*`, `/assets/*`, `/`, `/health`, `/api/config` |
+| ai | 40 | `/api/sos`, `/api/intent`, `/api/learn`, `/api/scan`, `/api/voice`, … |
+| read | 600 | `/api/link`, `/api/profile`, `/api/places`, `/api/guardian/check` |
+
+Caching runs at three levels: an in-process TTL cache, a durable SQLite cache with TTL and startup purge, and a client-side GET cache that also collapses duplicate in-flight requests. Places results are cached on coordinates rounded to ~110 m so GPS jitter still hits cache, and spoken place categories resolve through local regex rules rather than a model call. 429 responses carry `Retry-After` and a calm, non-technical message.
 
 ## Architecture
 
 ```
-Browser PWA (Web Speech + large tiles + camera)
-        │
-        ▼
-FastAPI ── CSP / rate limit / PII redaction
-        │
-        ├─ safety.py (deterministic crisis triage → Indian helplines)
-        ├─ gemini.py (Flash-Lite → failover → SQLite cache → fallbacks.json)
-        ├─ rag.py (knowledge.json + embeddings / lexical retrieve)
-        └─ SQLite (profile, urge_log, response_cache)
+public/          PWA (ES modules, voice HUD, role-filtered nav)
+app/routers/     Thin HTTP layer
+app/services/    Business logic + providers/ chain + Guardian
+app/repos.py     SQLite data access (links, alerts, guardian_events)
 ```
 
-**Models (free tier):**
+## Demo path (judges)
 
-| Role | Model ID |
-| --- | --- |
-| Primary text + multimodal | `gemini-3.1-flash-lite` |
-| Failover | `gemini-2.5-flash-lite` |
-| Embeddings (RAG) | `gemini-embedding-001` |
-| Optional SOS TTS | browser `speechSynthesis` (default; no quota) |
+1. Load demo profile (linked caregiver + urges + sample alerts).
+2. Recovery view: tap the voice orb or say **help me** → SOS hands-free.
+3. Flip to **Caregiver** → see alert feed + AI digest (private notes never shown).
+4. Say **find the nearest de-addiction centre** → Safe places, live geolocation, real Google results.
+5. Caregiver → **Find treatment options**: autocomplete any facility, or browse a category in any area.
+6. Turn on **Guardian Mode** → privacy contract visible; phone can speak first.
 
----
+## Deploy — Cloud Run
 
-## Modules
-
-1. **M0 Onboarding** — substance, days sober, support person (tap or voice)
-2. **M1 SOS** — global panic button, box breathing, personalized 60s intervention, urge log
-3. **M2 Scripts** — refuse party / call sponsor / tell family / brief ER + practice aloud
-4. **M3 Caregiver** — overdose checklist, say / never-say, AI risk digest
-5. **M4 Learn** — grounded Q&A with citations; refuses to invent outside sources
-6. **M5 Scan** — photo of pill / label / message → risk guidance
-7. **M6 Journey** — streak + urge summary + weekly reflection
-
----
-
-## Judging criteria evidence
-
-| Criterion | How SteadyOn earns it |
-| --- | --- |
-| **Code Quality** | Layered `routers/` / `services/` / `repos.py`; Pydantic schemas; prompts isolated; `ruff.toml` |
-| **Security** | API key server-side only; CSP (no inline scripts); PII redaction; rate limit; parameterized SQL; untrusted-content delimiters on scan/learn notes |
-| **Efficiency** | Flash-Lite only; async I/O; SHA-256 response cache; breathing UI starts before model returns; offline fallbacks |
-| **Testing** | `pytest` suite with Gemini mocked — crisis gate, 429/empty fallback, headers, rate limit, SQL injection attempt, RAG citations, route smoke tests |
-| **Accessibility** | Landmarks, skip link, `aria-live` interventions, 56px targets, keyboard nav, high-contrast / large-text / reduced-motion, voice-first zero-typing path |
-| **Alignment** | Table above maps every phrase of the brief to a shipped module |
-
----
-
-## 3-minute demo path
-
-1. Open app → **Load demo profile** (or Onboard with 3 taps).
-2. Hit **SOS** → breathing starts instantly → hear personalized intervention.
-3. **Scripts** → “Refuse at a party” → **Practice out loud**.
-4. Toggle **Caregiver mode** → load digest + checklist.
-5. **Learn** → tap “opioid overdose signs” → show citations.
-6. **Scan** → upload any pill/label photo → risk guidance.
-7. Run `pytest -q` for judges (optional live proof).
-
----
-
-## Project layout
-
-```
-app/                 FastAPI backend
-  routers/           Thin HTTP adapters
-  services/          Gemini, safety, RAG, prompts
-  data/              knowledge.json, fallbacks.json
-web/                 PWA shell (no build step)
-tests/               pytest suite
+```bash
+gcloud run deploy steadyon --source . \
+  --region asia-south1 \
+  --allow-unauthenticated \
+  --min-instances=1 --max-instances=1 \
+  --set-env-vars "GEMINI_API_KEY=...,GEMINI_API_KEY_2=...,GOOGLE_MAPS_API_KEY=..."
 ```
 
----
+Pinning to one instance keeps SQLite correct for a demo.
 
-## License
+Vercel remains supported via `pyproject.toml` `[tool.vercel]` entrypoint.
 
-MIT — see [LICENSE](LICENSE).
+## Configuration
+
+Nothing operational is hardcoded. Coordinates, search radii, cache TTLs, rate-limit tiers, upload caps, Guardian weights and thresholds all live in `app/config.py` and are overridable through `.env` — see `.env.example`. The browser fetches its own settings from `/api/config`, so the frontend has no baked-in coordinates or intervals either. Guardian's weights are asserted to sum to 1.0 by a test.
+
+## Failure behaviour
+
+| If this fails | What the user sees |
+|---|---|
+| One model key rate-limited | Next model in the chain answers; its circuit stays open 5× longer |
+| Every model down | Curated offline bank answers; badge reads "offline" |
+| Embeddings throttled | Learn falls back to lexical retrieval; answers still cited |
+| Cloud TTS unavailable | Gemini TTS, then browser `speechSynthesis` |
+| Maps unavailable | Verified helplines instead of places |
+| Microphone denied | Every voice action has a large button; welcome dialog says so |
+| Request rate-limited | `Retry-After` honoured, one automatic retry, calm message |
+
+Repeating any action is free: structured responses, embeddings, and Places results are all cached.
+
+## Tests
+
+```bash
+pytest -q                      # 131 tests
+ruff check app tests
+python scripts/smoke_maps.py   # live Maps APIs
+python scripts/smoke_local.py  # full app: 150+ requests, asserts zero 429s
+```
+
+`smoke_local.py` replays the traffic pattern that caused the original 429 storm — three cold page loads plus heavy navigation — and fails if any request is throttled.
+
+## Security & accessibility
+
+- Strict CSP (`default-src 'self'`), tiered rate limits, PII redaction, prompt-injection delimiters
+- Maps key is server-side only; a test asserts it never appears in a client response
+- `Permissions-Policy` allows camera, mic, and geolocation for `(self)` only
+- WCAG-oriented: skip link, live regions, large tap targets, themes, reduced motion
+- Place search implements the full WAI-ARIA 1.2 combobox pattern (arrow keys, Escape, `aria-activedescendant`) and is fillable by voice, so it never breaks zero-typing
+- Guardian: opt-in, no audio persistence, coarse location only in stored events
+
+Educational support only — not emergency care. India helplines: 112 · Tele-MANAS 14416 · KIRAN 1800-599-0019.
